@@ -1,0 +1,74 @@
+{
+  "saigon": {
+    "subject": "Ho Chi Minh City Opera House",
+    "file": "Lascar_Municipal_Theatre_(4608017466).jpg",
+    "author": "Jorge Láscar from Australia",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lascar_Municipal_Theatre_(4608017466).jpg"
+  },
+  "osaka": {
+    "subject": "Dōtonbori",
+    "file": "Osaka_Dotonbori_Ebisu_Bridge.jpg",
+    "author": "Type specimen",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Osaka_Dotonbori_Ebisu_Bridge.jpg"
+  },
+  "tokyo": {
+    "subject": "Shibuya Crossing",
+    "file": "Shibuya_Crossing,_Aerial.jpg",
+    "author": "David Kernan",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Shibuya_Crossing,_Aerial.jpg"
+  },
+  "saigon-hotel": {
+    "subject": "Park Hyatt Saigon",
+    "file": "File:Park Hyatt Saigon (5326954635).jpg",
+    "author": "Matt @ PEK from Taipei, Taiwan",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Park_Hyatt_Saigon_(5326954635).jpg"
+  },
+  "tokyo-hotel": {
+    "subject": "Hyatt Regency Tokyo hotel",
+    "file": "File:Hyatt Regency Tokyo, 2019 - 218.jpg",
+    "author": "Another Believer",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hyatt_Regency_Tokyo,_2019_-_218.jpg"
+  },
+  "osaka-hotel": {
+    "subject": "Caption by Hyatt Namba Osaka",
+    "file": "File:Caption by Hyatt Namba Osaka.jpg",
+    "author": "Ty19080914",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Caption_by_Hyatt_Namba_Osaka.jpg"
+  },
+  "golden-gai": {
+    "subject": "Shinjuku Golden Gai",
+    "file": "File:Shinjuku Golden Gai.jpg",
+    "author": "てらたにこういち",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Shinjuku_Golden_Gai.jpg"
+  },
+  "ozone": {
+    "subject": "International Commerce Centre Hong Kong",
+    "file": "File:International Commerce Centre on Victoria Harbour.jpg",
+    "author": "Wilfredo Rodríguez (Wilfredor)",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:International_Commerce_Centre_on_Victoria_Harbour.jpg"
+  },
+  "hk-hotel": {
+    "subject": "Grand Hyatt Hong Kong and the convention centre",
+    "file": "HKCEC.jpg",
+    "author": "Baycrest",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:HKCEC.jpg"
+  }
+}

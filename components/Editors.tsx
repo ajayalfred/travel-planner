@@ -304,56 +304,62 @@ export function EventEditor({
             </div>
           </fieldset>
         )}
-        <div className="form-grid">
-          <Field label="Start">
-            <input
-              required
-              type="datetime-local"
-              value={start}
-              onChange={(v) => S(v.target.value)}
-            />
-          </Field>
-          <Field label="Start time zone">
-            <select
-              value={e.startZone}
-              onChange={(v) => change("startZone", v.target.value as Zone)}
-            >
-              {Array.from(new Set([e.startZone, e.endZone, ...zones])).map(
-                (z) => (
-                  <option key={z}>{z}</option>
-                ),
-              )}
-            </select>
-          </Field>
-          <Field label="End">
-            <input
-              required
-              type="datetime-local"
-              value={end}
-              onChange={(v) => E(v.target.value)}
-            />
-          </Field>
-          <Field label="End time zone">
-            <select
-              value={e.endZone}
-              onChange={(v) => change("endZone", v.target.value as Zone)}
-            >
-              {Array.from(new Set([e.startZone, e.endZone, ...zones])).map(
-                (z) => (
-                  <option key={z}>{z}</option>
-                ),
-              )}
-            </select>
-          </Field>
-        </div>
-        <label className="check">
-          <input
-            type="checkbox"
-            checked={e.protected}
-            onChange={(v) => change("protected", v.target.checked)}
-          />
-          Protect this time window
-        </label>
+        {e.unscheduled ? (
+          <p className="muted">Unscheduled experience</p>
+        ) : (
+          <>
+            <div className="form-grid">
+              <Field label="Start">
+                <input
+                  required
+                  type="datetime-local"
+                  value={start}
+                  onChange={(v) => S(v.target.value)}
+                />
+              </Field>
+              <Field label="Start time zone">
+                <select
+                  value={e.startZone}
+                  onChange={(v) => change("startZone", v.target.value as Zone)}
+                >
+                  {Array.from(new Set([e.startZone, e.endZone, ...zones])).map(
+                    (z) => (
+                      <option key={z}>{z}</option>
+                    ),
+                  )}
+                </select>
+              </Field>
+              <Field label="End">
+                <input
+                  required
+                  type="datetime-local"
+                  value={end}
+                  onChange={(v) => E(v.target.value)}
+                />
+              </Field>
+              <Field label="End time zone">
+                <select
+                  value={e.endZone}
+                  onChange={(v) => change("endZone", v.target.value as Zone)}
+                >
+                  {Array.from(new Set([e.startZone, e.endZone, ...zones])).map(
+                    (z) => (
+                      <option key={z}>{z}</option>
+                    ),
+                  )}
+                </select>
+              </Field>
+            </div>
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={e.protected}
+                onChange={(v) => change("protected", v.target.checked)}
+              />
+              Protect this time window
+            </label>
+          </>
+        )}
         {overlaps.length > 0 && (
           <div className="notice">
             <AlertTriangle size={17} />
@@ -484,14 +490,16 @@ export function EventEditor({
         </div>
         {!fresh && (
           <div className="split-actions">
-            <button
-              type="button"
-              className="text-btn"
-              onClick={() => exportCalendar([source])}
-            >
-              <Download size={14} />
-              Export event ICS
-            </button>
+            {!source.unscheduled && (
+              <button
+                type="button"
+                className="text-btn"
+                onClick={() => exportCalendar([source])}
+              >
+                <Download size={14} />
+                Export event ICS
+              </button>
+            )}
             <button
               type="button"
               className="text-btn danger"

@@ -67,6 +67,7 @@ export function segments(
     end = Date.parse(instant(nextDay(day), "00:00", zone));
   const returnFlight = returnLeg(t);
   const result = t.events.flatMap((e) => {
+    if (e.unscheduled) return [];
     const a = Date.parse(e.start),
       b = Date.parse(e.end),
       isReturn = e.id === returnFlight?.eventId;
@@ -95,8 +96,10 @@ export function segments(
     }));
 }
 export function clashes(t: Trip, event: Trip["events"][number]) {
+  if (event.unscheduled) return [];
   return t.events.filter(
     (e) =>
+      !e.unscheduled &&
       e.id !== event.id &&
       (e.protected || event.protected) &&
       Date.parse(e.start) < Date.parse(event.end) &&

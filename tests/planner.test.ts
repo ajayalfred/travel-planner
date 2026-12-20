@@ -6,6 +6,7 @@ import { TripSchema } from "../lib/model";
 import { finances, loyalty, totalNights } from "../lib/finance";
 import {
   clashes,
+  dayCity,
   dateOf,
   HK,
   instant,
@@ -195,11 +196,90 @@ test("calendar is UTC, escaped, folded on UTF-8 boundaries and round-trip stable
   t.events[0].notes = "Line 1, café;\n" + "東京".repeat(40);
   const text = calendar(t.events);
   assert.match(text, /BEGIN:VCALENDAR\r\n/);
-  assert.equal(text.split("BEGIN:VEVENT").length - 1, t.events.length);
+  assert.equal(
+    text.split("BEGIN:VEVENT").length - 1,
+    t.events.filter((e) => !e.unscheduled).length,
+  );
   assert.ok(text.includes("DTSTART:20270523T135500Z"));
   assert.ok(text.split("\r\n").every((l) => Buffer.byteLength(l) <= 75));
   assert.ok(text.replace(/\r\n /g, "").includes("Line 1\\, café\\;\\n"));
   assert.deepEqual(TripSchema.parse(JSON.parse(JSON.stringify(t))), t);
+});
+
+test("daily agendas and calendar exports omit only the withdrawn visits", () => {
+  const trip = seedTrip();
+  const excluded = [
+    "Xuan Spa",
+    "Plateau Spa",
+    "SPA Cenvaree",
+    "Thermae-Yu Shinjuku",
+    "Lounge Yula",
+    "Roppongi Club Chick",
+    "ORIGIN International Hostess Bar",
+  ];
+  const kept = [
+    "Chill Skybar",
+    "OZONE",
+    "Lan Kwai Fong",
+    "Dotonbori",
+    "Golden Gai",
+    "ANA business class lounge",
+    "Business check-in & lounge",
+    "Brunch & shopping",
+  ];
+  const itinerary = calendar(trip.events);
+  const visible = new Set(
+    Array.from({ length: 17 }, (_, index) => {
+      const day = dateOf(7 + index);
+      return segments(trip, day, dayCity(trip, day).zone).map(
+        (s) => s.event.title,
+      );
+    }).flat(),
+  );
+  assert.deepEqual(
+    trip.events
+      .filter((e) => e.unscheduled)
+      .map((e) => e.title)
+      .sort(),
+    excluded.sort(),
+  );
+  for (const name of excluded) {
+    assert.ok(!visible.has(name), name);
+    assert.ok(!itinerary.includes("SUMMARY:" + name), name);
+  }
+  for (const name of kept) {
+    assert.ok(visible.has(name), name);
+    assert.ok(itinerary.includes("SUMMARY:" + name), name);
+  }
+});
+
+test("existing visits keep bookings and notes while coming off the schedule", () => {
+  const old = seedTrip();
+  old.seedRevision = 2;
+  old.events.forEach((e) => {
+    delete e.unscheduled;
+  });
+  const spa = old.events.find((e) => e.title === "Plateau Spa")!;
+  const session = old.events.find((e) => e.protected)!;
+  Object.assign(spa, {
+    status: "Booked",
+    notes: "Paid deposit",
+    actual: 60,
+    start: session.start,
+    end: session.end,
+  });
+  const brunch = old.events.find((e) => e.title === "Brunch & shopping")!;
+  brunch.title = "Brunch, spa & shopping";
+  const current = upgradeSavedTrip(TripSchema.parse(old));
+  const retained = current.events.find((e) => e.id === spa.id)!;
+  assert.deepEqual(retained, { ...spa, unscheduled: true });
+  assert.equal(clashes(current, retained).length, 0);
+  assert.ok(!clashes(current, session).some((e) => e.id === spa.id));
+  assert.equal(
+    current.events.find((e) => e.id === brunch.id)?.title,
+    "Brunch & shopping",
+  );
+  assert.equal(upgradeSavedTrip(current), current);
 });
 
 test("upgrades the original saved Saigon stay while preserving trip edits and off-site visits", () => {

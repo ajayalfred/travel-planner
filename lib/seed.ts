@@ -407,6 +407,9 @@ export function seedTrip(): Trip {
       description,
       {
         budget: kind === "Spa" ? "Wellness" : "Nightlife",
+        ...(kind === "Spa" || kind === "Social lounge"
+          ? { unscheduled: true }
+          : {}),
         url,
         notes:
           optional && kind === "Social lounge"
@@ -833,15 +836,7 @@ export function seedTrip(): Trip {
   );
   rest(67, 22, "00:45", "04:00");
   rest(68, 22, "05:00", "12:00");
-  add(
-    69,
-    22,
-    "12:30",
-    "16:30",
-    "experience",
-    "Brunch, spa & shopping",
-    "Tokyo",
-  );
+  add(69, 22, "12:30", "16:30", "experience", "Brunch & shopping", "Tokyo");
   add(70, 22, "18:30", "19:45", "experience", "Premium dinner", "Shinjuku");
   experience(
     71,
@@ -987,7 +982,7 @@ export function seedTrip(): Trip {
   }));
   return {
     schemaVersion: 1,
-    seedRevision: 2,
+    seedRevision: 3,
     id: asiaId,
     name: "Asia Trip",
     presentation: asiaPresentation,

@@ -39,6 +39,7 @@ import { Itinerary } from "./Timeline";
 import { Flights, Hotels, Experiences } from "./Directories";
 import { Budget, Trading } from "./Money";
 import { EventEditor, HotelEditor } from "./Editors";
+import { WeatherDetails } from "./Weather";
 import { Maps } from "./Maps";
 import { Tools } from "./Tools";
 const nav = [
@@ -451,6 +452,9 @@ export default function PlannerApp({ templates }: { templates: Trip[] }) {
         <HotelEditor id={overlay.id} draft={overlay.draft} />
       )}
       {overlay?.kind === "map" && <Maps initial={overlay.cityId} />}
+      {overlay?.kind === "weather" && (
+        <WeatherDetails cityId={overlay.cityId} month={overlay.month} />
+      )}
       {overlay?.kind === "tools" && <Tools />}
       <div aria-live="polite" className={message ? "toast" : "sr-only"}>
         {message && (

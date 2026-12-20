@@ -395,14 +395,14 @@ export function Experiences() {
                     <h2>{x.name}</h2>
                     <div className="summary-meta">
                       <small>
-                        {e
+                        {e && !e.unscheduled
                           ? dateLabel(wall(e.start, e.startZone).slice(0, 10), {
                               month: "short",
                               day: "numeric",
                             }) +
                             " · " +
                             time(e.start, e.startZone)
-                          : "Unscheduled alternative"}
+                          : "Unscheduled"}
                       </small>
                       <ChevronDown size={16} />
                     </div>
@@ -416,7 +416,12 @@ export function Experiences() {
                   <p>{x.priceNote}</p>
                   {e && (
                     <p>
-                      {time(e.start, e.startZone)} – {time(e.end, e.endZone)} ·{" "}
+                      {!e.unscheduled && (
+                        <>
+                          {time(e.start, e.startZone)} –{" "}
+                          {time(e.end, e.endZone)} ·{" "}
+                        </>
+                      )}
                       {e.status}
                     </p>
                   )}

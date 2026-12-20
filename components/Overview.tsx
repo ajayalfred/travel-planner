@@ -13,6 +13,8 @@ import {
 } from "lucide-react";
 import { finances, loyalty, usd } from "@/lib/finance";
 import { dateRange, nights, stops } from "@/lib/time";
+import { WeatherReading } from "./Weather";
+import { stayMonths } from "@/lib/weather";
 import { DayCard } from "./Timeline";
 import { usePlanner } from "./shared";
 export function Overview() {
@@ -111,26 +113,40 @@ export function Overview() {
                 const h = hotels.find((h) => h.cityId === d.id),
                   active = h && day >= h.arrival && day < h.departure;
                 return (
-                  <button
-                    key={d.id}
-                    className={"route-stop " + (active ? "active" : "")}
-                    onClick={() => open({ kind: "map", cityId: d.id })}
-                  >
-                    <span className="route-node" />
-                    {d.photo && <img src={d.photo} alt="" />}
-                    <span className="route-text">
-                      <b>{d.name}</b>
-                      <small>
-                        {h
-                          ? dateRange(h.arrival, h.departure) +
-                            " · " +
-                            nights(h.arrival, h.departure) +
-                            " nights"
-                          : d.region || d.zone.replaceAll("_", " ")}
-                      </small>
-                    </span>
-                    <ChevronRight size={13} />
-                  </button>
+                  <div key={d.id} className="route-item">
+                    <button
+                      className={"route-stop " + (active ? "active" : "")}
+                      onClick={() => open({ kind: "map", cityId: d.id })}
+                    >
+                      <span className="route-node" />
+                      {d.photo && <img src={d.photo} alt="" />}
+                      <span className="route-text">
+                        <b>{d.name}</b>
+                        <small>
+                          {h
+                            ? dateRange(h.arrival, h.departure) +
+                              " · " +
+                              nights(h.arrival, h.departure) +
+                              " nights"
+                            : d.region || d.zone.replaceAll("_", " ")}
+                        </small>
+                      </span>
+                      <ChevronRight size={13} />
+                    </button>
+                    <div className="route-weather">
+                      {stayMonths(
+                        h?.arrival ?? d.arrival ?? trip.startDate,
+                        h?.departure ?? d.arrival ?? trip.endDate,
+                      ).map((month) => (
+                        <WeatherReading
+                          key={month}
+                          city={d}
+                          month={month}
+                          compact
+                        />
+                      ))}
+                    </div>
+                  </div>
                 );
               })}
             </div>

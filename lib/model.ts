@@ -64,12 +64,23 @@ const location = {
   lat: z.number().min(-90).max(90).nullable(),
   lon: z.number().min(-180).max(180).nullable(),
 };
+const WeatherEstimateSchema = z
+  .object({
+    lowC: z.number().finite(),
+    highC: z.number().finite(),
+    wetDays: z.number().min(0).max(31).nullable(),
+  })
+  .refine((w) => w.lowC <= w.highC, "The low must be at or below the high.");
+export type WeatherEstimate = z.infer<typeof WeatherEstimateSchema>;
 const DestinationSchema = z.object({
   id: key,
   name: txt,
   code: txt,
   region: txt,
   arrival: day.optional(),
+  weather: z
+    .record(z.string().regex(/^(0[1-9]|1[0-2])$/), WeatherEstimateSchema)
+    .optional(),
   zone: zoneSchema,
   photo: image,
   ...location,
@@ -126,6 +137,7 @@ const EventSchema = z
     image,
     notes: txt,
     protected: z.boolean(),
+    unscheduled: z.boolean().optional(),
     hotelId: key.optional(),
     hotelAction: z.enum(["Check in", "Check out", "Leave luggage"]).optional(),
   })
@@ -182,7 +194,7 @@ const LoyaltySchema = z.object({
 export const TripSchema = z
   .object({
     schemaVersion: z.literal(1),
-    seedRevision: z.literal(2).optional(),
+    seedRevision: z.union([z.literal(2), z.literal(3)]).optional(),
     id: key,
     name: z.string().trim().min(1),
     startDate: day,

@@ -1,11 +1,29 @@
 import type { Trip } from "./model";
 import { seedTrip } from "./seed";
 
-// Upgrade the original unbooked Saigon preference without replacing a user's itinerary.
 export function upgradeSavedTrip(saved: Trip): Trip {
-  if (saved.seedRevision === 2) return saved;
-  const updated: Trip = { ...saved, seedRevision: 2 };
+  if (saved.seedRevision === 3) return saved;
   const current = seedTrip();
+  const trip =
+    saved.seedRevision === 2 ? saved : upgradeSaigonStay(saved, current);
+  const removedVisits = new Set(
+    trip.experiences
+      .filter((x) => x.kind === "Spa" || x.kind === "Social lounge")
+      .map((x) => x.eventId),
+  );
+  return {
+    ...trip,
+    seedRevision: 3,
+    events: trip.events.map((e) => {
+      if (removedVisits.has(e.id)) return { ...e, unscheduled: true };
+      if (e.title === "Brunch, spa & shopping")
+        return { ...e, title: "Brunch & shopping" };
+      return e;
+    }),
+  };
+}
+
+function upgradeSaigonStay(saved: Trip, current: Trip): Trip {
   const replacement = current.hotels[0];
   const previous = saved.hotels.find((h) => h.id === replacement.id);
   if (
@@ -15,14 +33,14 @@ export function upgradeSavedTrip(saved: Trip): Trip {
     previous.actual !== null ||
     previous.prepaid !== 0
   ) {
-    return updated;
+    return saved;
   }
 
   const newEvents = new Map(current.events.map((e) => [e.id, e]));
   const legacySpaDescription = "Post-flight spa visit at Park Hyatt Saigon.";
   const spa = current.experiences.find((x) => x.name === "Xuan Spa")!;
   return {
-    ...updated,
+    ...saved,
     hotels: saved.hotels.map((h) =>
       h.id === previous.id
         ? {

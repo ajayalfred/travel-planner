@@ -26,6 +26,7 @@ export type Overlay =
     }
   | { kind: "hotel"; id: string; draft?: HotelStay }
   | { kind: "tools" }
+  | { kind: "weather"; cityId: string; month: string }
   | { kind: "map"; cityId?: string }
   | null;
 export type Planner = {

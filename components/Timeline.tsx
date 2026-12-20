@@ -1,9 +1,10 @@
 "use client";
+import { DayWeather } from "./Weather";
 import { draftEvent } from "@/lib/entries";
 import { useState } from "react";
 import {
   ArrowRight,
-  BedDouble,
+  CalendarDays,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -225,7 +226,11 @@ export function DayCard({
     mode === "Local" &&
     wall(returnEvent.end, returnEvent.endZone).slice(0, 10) === day;
   return (
-    <article className="card day-card" id={"day-" + day}>
+    <article
+      className="card day-card"
+      id={"day-" + day}
+      aria-label={dateLabel(day) + " itinerary"}
+    >
       {overview && (
         <div className="card-top">
           <span className="eyebrow">
@@ -251,13 +256,15 @@ export function DayCard({
         </div>
       )}
       <div className="day-title">
-        <h2>{dateLabel(day)}</h2>
-        {idx >= 0 && (
-          <span className="trade-badge">
-            <TrendingUp size={12} />
-            Trading day {idx + 1}
-          </span>
-        )}
+        <h2>
+          {trip.presentation?.dayLabels?.[day] ?? city.name}
+          {h && (
+            <>
+              {" "}
+              <span className="sep">·</span> {h.name}
+            </>
+          )}
+        </h2>
         {!overview && (
           <button
             className="icon-btn push"
@@ -273,19 +280,19 @@ export function DayCard({
         )}
       </div>
       <div className="location-line">
-        <MapPin size={14} />
-        {trip.presentation?.dayLabels?.[day] ?? city.name}
-        {h && (
-          <>
-            <span className="sep">·</span>
-            <BedDouble size={15} />
-            {h.name}
-          </>
+        <CalendarDays size={14} aria-hidden="true" />
+        <time dateTime={day}>{dateLabel(day)}</time>
+        {idx >= 0 && (
+          <span className="trade-badge">
+            <TrendingUp size={12} />
+            Trading day {idx + 1}
+          </span>
         )}
         <span className="zone-tag">
           {zoneLabel(zone, instant(day, "12:00", zone))}
         </span>
       </div>
+      <DayWeather day={day} />
       {!collapsed && (
         <>
           <Lane

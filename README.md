@@ -1,6 +1,6 @@
 # Travel Desk
 
-A home for every trip. Open Asia Trip for an evening in Hong Kong, check tomorrow’s flight, or see when the US market opens in Tokyo. When the next journey comes along, give it a trip of its own.
+A home for every trip. Open Asia Trip to see how warm Hong Kong gets in May, check tomorrow’s flight, or find out when the US market opens in Tokyo. When the next journey comes along, give it a trip of its own.
 
 ![Travel Desk home page with the trip switcher, Hong Kong skyline, daily timeline and destination list](docs/homepage.webp)
 

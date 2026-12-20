@@ -10,8 +10,11 @@ test("desktop overview, preferred hotels and local map", async ({ page }) => {
     page.getByRole("heading", { name: "Asia Trip", exact: true }),
   ).toBeVisible();
   await expect(
-    page.getByRole("heading", { name: "Friday, May 14" }),
+    page.getByRole("heading", {
+      name: "Hong Kong · Hyatt Centric Victoria Harbour",
+    }),
   ).toBeVisible();
+  await expect(page.getByText("Friday, May 14", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Explore map" }).click();
   await page.getByLabel("Map area").selectOption({ label: "Hong Kong" });
   await page
@@ -73,6 +76,40 @@ test("create, protect, persist, export, edit and remove an activity", async ({
     page.getByRole("button", { name: "Evening walk on timeline", exact: true }),
   ).toHaveCount(0);
 });
+
+test("city weather details and personal estimates agree across views and reloads", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const route = page
+    .locator("section")
+    .filter({ has: page.getByRole("heading", { name: "Destinations" }) });
+  await route
+    .getByRole("button", { name: "Hong Kong May weather details" })
+    .click();
+  const dialog = page.getByRole("dialog", { name: "Hong Kong weather" });
+  await expect(
+    dialog.getByRole("link", { name: "WMO World Weather Information Service" }),
+  ).toBeVisible();
+  await dialog.getByRole("button", { name: "Edit estimate" }).click();
+  await dialog.getByLabel("Average high (°C)").fill("30");
+  await dialog.getByRole("button", { name: "Save estimate" }).click();
+  await page
+    .getByRole("link", { name: "Daily itinerary", exact: true })
+    .click();
+  await page.reload();
+  const day = page.getByRole("article", { name: "Friday, May 14 itinerary" });
+  await expect(
+    day.getByRole("button", { name: "Hong Kong May weather details" }),
+  ).toContainText("76–86°F");
+  const last = page.getByRole("article", { name: "Sunday, May 23 itinerary" });
+  await expect(
+    last.getByRole("button", { name: "Tokyo May weather details" }),
+  ).toBeVisible();
+  await expect(
+    last.getByRole("button", { name: "San Francisco May weather details" }),
+  ).toBeVisible();
+});
 test("budget, journal, backup restore and confirmed reset", async ({
   page,
 }) => {
@@ -121,11 +158,18 @@ test("mobile navigation, day filters, split return, and unsaved edits across res
   await expect(
     page.getByRole("button", { name: "Add activity" }),
   ).toBeVisible();
-  await page.getByLabel("Trading only").check();
+  const waterfront = page.getByRole("button", {
+    name: "Tsim Sha Tsui waterfront on timeline",
+    exact: true,
+  });
+  await expect(waterfront).toBeVisible();
   await expect(
-    page.getByRole("button", { name: "Plateau Spa on timeline", exact: true }),
+    page.getByRole("button", { name: "Plateau Spa on timeline" }),
   ).toHaveCount(0);
+  await page.getByLabel("Trading only").check();
+  await expect(waterfront).toHaveCount(0);
   await page.getByLabel("Trading only").uncheck();
+  await expect(waterfront).toBeVisible();
   await page.getByLabel("Category filter").selectOption("transport");
   await expect(
     page.getByText("San Francisco arrival · Pacific time"),

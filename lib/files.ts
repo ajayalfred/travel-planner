@@ -33,19 +33,21 @@ export function calendar(events: TimelineEvent[], now = new Date()) {
     "VERSION:2.0",
     "PRODID:-//Travel Desk//Travel Planner//EN",
     "CALSCALE:GREGORIAN",
-    ...events.flatMap((e) => [
-      "BEGIN:VEVENT",
-      "UID:" + e.id + "@asia-trading-escape.local",
-      "DTSTAMP:" + stamp(now.toISOString()),
-      "DTSTART:" + stamp(e.start),
-      "DTEND:" + stamp(e.end),
-      "SUMMARY:" + escape(e.title),
-      "LOCATION:" + escape(e.location),
-      "DESCRIPTION:" +
-        escape([e.description, e.notes, e.status].filter(Boolean).join("\n")),
-      ...(e.url ? ["URL:" + e.url] : []),
-      "END:VEVENT",
-    ]),
+    ...events
+      .filter((e) => !e.unscheduled)
+      .flatMap((e) => [
+        "BEGIN:VEVENT",
+        "UID:" + e.id + "@asia-trading-escape.local",
+        "DTSTAMP:" + stamp(now.toISOString()),
+        "DTSTART:" + stamp(e.start),
+        "DTEND:" + stamp(e.end),
+        "SUMMARY:" + escape(e.title),
+        "LOCATION:" + escape(e.location),
+        "DESCRIPTION:" +
+          escape([e.description, e.notes, e.status].filter(Boolean).join("\n")),
+        ...(e.url ? ["URL:" + e.url] : []),
+        "END:VEVENT",
+      ]),
     "END:VCALENDAR",
     "",
   ]

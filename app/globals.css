@@ -416,11 +416,8 @@ nav a i {
 }
 .hero h1 {
   color: #fff9ec;
-  font-family: "DM Sans", Arial, sans-serif;
   font-size: clamp(38px, 4.2vw, 62px);
-  font-weight: 500;
   line-height: 1.08;
-  letter-spacing: -0.029em;
   margin: 18px 0 20px;
 }
 .hero-date,

@@ -100,14 +100,23 @@ test("city weather details and personal estimates agree across views and reloads
   await page.reload();
   const day = page.getByRole("article", { name: "Friday, May 14 itinerary" });
   await expect(
-    day.getByRole("button", { name: "Hong Kong May weather details" }),
+    day
+      .locator("header")
+      .getByRole("button", { name: "Hong Kong May weather details" }),
   ).toContainText("76–86°F");
   const last = page.getByRole("article", { name: "Sunday, May 23 itinerary" });
   await expect(
-    last.getByRole("button", { name: "Tokyo May weather details" }),
+    page.getByRole("button", { name: /^(Collapse|Expand) \d{4}-/ }),
+  ).toHaveCount(0);
+  await expect(
+    last
+      .locator("header")
+      .getByRole("button", { name: "Tokyo May weather details" }),
   ).toBeVisible();
   await expect(
-    last.getByRole("button", { name: "San Francisco May weather details" }),
+    last
+      .locator("header")
+      .getByRole("button", { name: "San Francisco May weather details" }),
   ).toBeVisible();
 });
 test("budget, journal, backup restore and confirmed reset", async ({

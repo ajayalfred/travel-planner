@@ -5,7 +5,6 @@ import { useState } from "react";
 import {
   ArrowRight,
   CalendarDays,
-  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Clock3,
@@ -203,7 +202,6 @@ export function DayCard({
   trading?: boolean;
 }) {
   const { trip, mode, go, selectDay } = usePlanner();
-  const [collapsed, setCollapsed] = useState(false);
   const city = dayCity(trip, day),
     zone = viewZone(mode, city.zone),
     h = trip.hotels.find((h) => h.arrival <= day && h.departure > day);
@@ -255,72 +253,57 @@ export function DayCard({
           </div>
         </div>
       )}
-      <div className="day-title">
-        <h2>
-          {trip.presentation?.dayLabels?.[day] ?? city.name}
-          {h && (
-            <>
-              {" "}
-              <span className="sep">·</span> {h.name}
-            </>
-          )}
-        </h2>
-        {!overview && (
-          <button
-            className="icon-btn push"
-            aria-label={(collapsed ? "Expand " : "Collapse ") + day}
-            aria-expanded={!collapsed}
-            onClick={() => setCollapsed(!collapsed)}
-          >
-            <ChevronDown
-              size={17}
-              style={{ transform: collapsed ? "rotate(-90deg)" : "" }}
-            />
-          </button>
-        )}
-      </div>
-      <div className="location-line">
-        <CalendarDays size={14} aria-hidden="true" />
-        <time dateTime={day}>{dateLabel(day)}</time>
-        {idx >= 0 && (
-          <span className="trade-badge">
-            <TrendingUp size={12} />
-            Trading day {idx + 1}
-          </span>
-        )}
-        <span className="zone-tag">
-          {zoneLabel(zone, instant(day, "12:00", zone))}
-        </span>
-      </div>
-      <DayWeather day={day} />
-      {!collapsed && (
-        <>
-          <Lane
-            day={day}
-            zone={zone}
-            laneLabel={
-              hasArrival && returnEvent
-                ? city.name + " departure · " + clockName(returnEvent.startZone)
-                : undefined
-            }
-            filter={filter}
-            trading={trading}
-            showAgenda
-          />
-          {hasArrival && (
-            <Lane
-              day={day}
-              zone={returnEvent.endZone}
-              laneLabel={
-                home?.name + " arrival · " + clockName(returnEvent.endZone)
-              }
-              filter={filter}
-              trading={trading}
-              arrival
-              showAgenda
-            />
-          )}
-        </>
+      <header className="day-title">
+        <div className="day-heading">
+          <h2>
+            {trip.presentation?.dayLabels?.[day] ?? city.name}
+            {h && (
+              <>
+                {" "}
+                <span className="sep">·</span> {h.name}
+              </>
+            )}
+          </h2>
+          <div className="location-line">
+            <CalendarDays size={14} aria-hidden="true" />
+            <time dateTime={day}>{dateLabel(day)}</time>
+            {idx >= 0 && (
+              <span className="trade-badge">
+                <TrendingUp size={12} />
+                Trading day {idx + 1}
+              </span>
+            )}
+            <span className="zone-tag">
+              {zoneLabel(zone, instant(day, "12:00", zone))}
+            </span>
+          </div>
+        </div>
+        <DayWeather day={day} />
+      </header>
+      <Lane
+        day={day}
+        zone={zone}
+        laneLabel={
+          hasArrival && returnEvent
+            ? city.name + " departure · " + clockName(returnEvent.startZone)
+            : undefined
+        }
+        filter={filter}
+        trading={trading}
+        showAgenda
+      />
+      {hasArrival && (
+        <Lane
+          day={day}
+          zone={returnEvent.endZone}
+          laneLabel={
+            home?.name + " arrival · " + clockName(returnEvent.endZone)
+          }
+          filter={filter}
+          trading={trading}
+          arrival
+          showAgenda
+        />
       )}
       {overview && (
         <button className="card-foot" onClick={() => go("Daily itinerary")}>

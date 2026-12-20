@@ -51,7 +51,9 @@ export function WeatherReading({
           <span className="weather-temp">{weatherRange(value, "F")}</span>
           {!compact && <span>({weatherRange(value, "C")})</span>}
           {value.wetDays !== null && (
-            <span>· ~{Math.round(value.wetDays)} wet days/mo</span>
+            <span className="weather-rain">
+              {compact && "· "}~{Math.round(value.wetDays)} wet days/mo
+            </span>
           )}
         </>
       ) : (

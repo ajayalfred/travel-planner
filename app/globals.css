@@ -537,9 +537,16 @@ nav a i {
   border: 1px solid var(--border);
 }
 .day-title {
-  justify-content: flex-start;
   align-items: flex-start;
-  margin: 11px 0 6px;
+  margin-top: 11px;
+}
+.day-heading {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.day-heading .location-line {
+  margin-top: 6px;
 }
 .trade-badge,
 .badge,
@@ -572,7 +579,6 @@ nav a i {
   color: var(--muted);
 }
 .zone-tag {
-  margin-left: auto;
   font-size: 9px;
   color: var(--dim);
   border: 1px solid var(--border);
@@ -581,9 +587,6 @@ nav a i {
 }
 .sep {
   opacity: 0.55;
-}
-.push {
-  margin-left: auto;
 }
 .lane {
   margin-top: 20px;
@@ -1871,18 +1874,20 @@ legend {
   overflow-wrap: anywhere;
 }
 
-.day-title h2 {
-  flex: 1;
-  min-width: 0;
+.day-weather {
+  max-width: 42%;
+  display: grid;
+  justify-items: end;
+  text-align: right;
   overflow-wrap: anywhere;
 }
-.day-title .icon-btn {
-  flex-shrink: 0;
+.day-weather .weather-reading {
+  justify-content: flex-end;
+  max-width: 100%;
 }
-.day-weather {
-  margin-top: 12px;
-  border-top: 1px solid var(--soft-border);
-  padding-top: 10px;
+.day-weather .weather-rain {
+  width: 100%;
+  font-size: 11px;
 }
 .weather-kicker {
   display: block;
